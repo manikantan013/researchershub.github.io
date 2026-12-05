@@ -1,0 +1,3369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manikantan R | Engineering Portfolio</title>
+<meta name="description" content="Manikantan R — Embedded Systems and IoT Engineer, Founder and CTO of Protonical Researchers Hub, former IISc Project Assistant and MSME Mentor.">
+<meta name="author" content="Manikantan R">
+<meta name="theme-color" content="#0b1224">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --ink: #0b1224;
+    --ink2: #142947;
+    --ink3: #20395f;
+    --blue: #3978ff;
+    --cyan: #20c9d5;
+    --violet: #8c65f7;
+    --orange: #ff9d52;
+    --pink: #e96c98;
+    --green: #27ad83;
+    --text: #26364c;
+    --muted: #68788e;
+    --paper: #f3f6fb;
+    --line: #e1e7f0;
+    --heading: "Space Grotesk", Arial, sans-serif;
+    --body: "Manrope", Arial, sans-serif;
+    --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 95px;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    background: var(--paper);
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+.container {
+    width: min(1200px, calc(100% - 44px));
+    margin: 0 auto;
+}
+
+section {
+    padding: 58px 0;
+    scroll-margin-top: 90px;
+}
+
+h1,h2,h3,h4 {
+    font-family: var(--heading);
+}
+
+/* =====================================================
+   EMBEDDED SVG ICONS
+   ===================================================== */
+
+.svg-library {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.icon {
+    width: 23px;
+    height: 23px;
+    flex: 0 0 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: middle;
+}
+
+.icon-small {
+    width: 16px;
+    height: 16px;
+    flex-basis: 16px;
+}
+
+.icon-large {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+}
+
+/* =====================================================
+   HEADER — PROMINENT PROTONICAL BRAND
+   ===================================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #0b1224;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    box-shadow: 0 4px 18px rgba(0,0,0,.13);
+}
+
+.header-inner {
+    min-height: 94px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* This tile deliberately zooms into the existing logo PNG
+   to reduce unused transparent/white margins in the artwork. */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 275px;
+    flex-shrink: 0;
+    color: #fff;
+}
+
+.brand-logo {
+    position: relative;
+    width: 70px;
+    height: 78px;
+    flex: 0 0 78px;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(0,0,0,.2);
+}
+
+.brand-logo img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80%;
+    height: 80%;
+    max-width: none;
+    object-fit: contain;
+    transform: translate(-50%,-50%) scale(2.25);
+}
+
+.brand-name {
+    color: #fff;
+    font-family: var(--heading);
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: .1px;
+    white-space: nowrap;
+}
+
+.brand-name small {
+    display: block;
+    margin-top: 7px;
+    color: #55dce8;
+    font-family: var(--body);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.6px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.main-nav a {
+    padding: 9px 9px;
+    border-radius: 6px;
+    color: #c4cee0;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+.main-nav a:hover {
+    color: #fff;
+    background: rgba(255,255,255,.1);
+}
+
+.main-nav .nav-website {
+    margin-left: 4px;
+    padding: 9px 12px;
+    border: 1px solid #3b91b7;
+    color: #75dce8;
+}
+
+/* =====================================================
+   HERO
+   ===================================================== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 58px 0 48px;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 80% 15%,rgba(140,101,247,.27),transparent 36%),
+        radial-gradient(ellipse at 8% 95%,rgba(32,201,213,.17),transparent 34%),
+        linear-gradient(130deg,#0b1224 0%,#10203d 55%,#172c50 100%);
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(121,160,255,.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero::before {
+    width: 600px;
+    height: 600px;
+    right: -170px;
+    top: -290px;
+}
+
+.hero::after {
+    width: 420px;
+    height: 420px;
+    right: -80px;
+    top: -200px;
+}
+
+.hero-grid-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: .12;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);
+    background-size: 42px 42px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0,1.2fr) minmax(290px,.8fr);
+    align-items: center;
+    gap: 45px;
+}
+
+.hero-copy {
+    max-width: 720px;
+}
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 17px;
+    padding: 8px 13px;
+    border: 1px solid rgba(75,211,225,.3);
+    border-radius: 50px;
+    background: rgba(32,201,213,.09);
+    color: #83e5e9;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.hero-label::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+}
+
+.hero h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(48px,5.7vw,72px);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -2.7px;
+}
+
+.hero h1 span {
+    display: block;
+    margin-top: 8px;
+    color: transparent;
+    background: linear-gradient(90deg,#5ee3eb,#75a0ff,#ba8cff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    font-size: .69em;
+    letter-spacing: -1.5px;
+}
+
+.hero-role {
+    margin-top: 17px;
+    color: #d0deef;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.hero-company {
+    margin-top: 3px;
+    color: #91a9c7;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.hero-summary {
+    max-width: 690px;
+    margin: 16px 0;
+    color: #c0cde0;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 16px 0;
+}
+
+.hero-tag {
+    padding: 6px 10px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 5px;
+    background: rgba(255,255,255,.07);
+    color: #e9f0fb;
+    font-size: 9px;
+    font-weight: 750;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.button-primary,
+.button-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    transition: .2s ease;
+}
+
+.button-primary {
+    color: #fff;
+    background: linear-gradient(100deg,#3978ff,#20bdd5);
+    box-shadow: 0 6px 19px rgba(57,120,255,.22);
+}
+
+.button-primary:hover {
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.button-outline {
+    border-color: rgba(255,255,255,.35);
+    background: rgba(255,255,255,.05);
+    color: #fff;
+}
+
+.button-outline:hover {
+    color: var(--navy);
+    background: #fff;
+}
+
+.hero-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 15px;
+    margin-top: 22px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(255,255,255,.14);
+}
+
+.hero-contact a,
+.hero-contact span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #c8d5e7;
+    font-size: 9px;
+    font-weight: 650;
+}
+
+.hero-contact .icon {
+    color: #6de0e7;
+}
+
+/* Portrait */
+
+.hero-visual {
+    position: relative;
+    width: 100%;
+    max-width: 370px;
+    justify-self: end;
+}
+
+.portrait-frame {
+    position: relative;
+    width: 270px;
+    height: 330px;
+    margin: auto;
+    padding: 9px;
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 19px;
+    background: linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.04));
+    box-shadow: 0 25px 70px rgba(0,0,0,.3);
+    transform: rotate(2deg);
+}
+
+.portrait-frame img {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: center 25%;
+}
+
+.portrait-glow {
+    position: absolute;
+    inset: 12% 8%;
+    z-index: -1;
+    border-radius: 50%;
+    background: linear-gradient(140deg,#3978ff,#8c65f7,#20c9d5);
+    filter: blur(60px);
+    opacity: .55;
+}
+
+.floating-chip {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 8px;
+    background: #132441;
+    color: #fff;
+    box-shadow: 0 12px 25px rgba(0,0,0,.2);
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.floating-chip .icon { color: #6de0e7; }
+
+.chip-top { top: 34px; left: -22px; }
+.chip-bottom { right: -23px; bottom: 38px; }
+
+.portrait-caption {
+    position: absolute;
+    right: 0;
+    bottom: -22px;
+    color: rgba(255,255,255,.5);
+    font-size: 8px;
+    letter-spacing: 1.6px;
+}
+
+/* =====================================================
+   AFFILIATIONS
+   ===================================================== */
+
+.affiliations {
+    padding: 22px 0;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+.affiliations-title {
+    margin-bottom: 14px;
+    color: #8a98ab;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.affiliation-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 11px;
+}
+
+.affiliation-card {
+    min-height: 108px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    text-align: center;
+    transition: .2s ease;
+}
+
+.affiliation-card:hover {
+    transform: translateY(-3px);
+    border-color: #a7ddeb;
+    box-shadow: 0 8px 20px rgba(20,38,71,.08);
+}
+
+.affiliation-mark {
+    margin-bottom: 6px;
+    color: var(--navy);
+    font-family: var(--heading);
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.affiliation-mark.nptel { color: #bb5b35; }
+
+.affiliation-mark.scieniot,
+.affiliation-mark.protonical { font-size: 17px; }
+
+.affiliation-mark small {
+    display: block;
+    margin-top: 3px;
+    color: var(--blue-dark);
+    font-family: var(--body);
+    font-size: 7px;
+    letter-spacing: 1.5px;
+}
+
+.affiliation-card h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+.affiliation-card span {
+    margin-top: 4px;
+    color: var(--blue-dark);
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.affiliation-card > small {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 8px;
+}
+
+/* =====================================================
+   SECTION HEADINGS
+   ===================================================== */
+
+.section-heading {
+    max-width: 790px;
+    margin-bottom: 24px;
+}
+
+.section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: var(--blue-dark);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.section-kicker::before {
+    content: "";
+    width: 22px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--cyan);
+}
+
+.section-heading h2 {
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-size: clamp(27px,3.2vw,36px);
+    font-weight: 750;
+    line-height: 1.18;
+    letter-spacing: -1px;
+}
+
+.section-heading p {
+    max-width: 740px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =====================================================
+   ABOUT
+   ===================================================== */
+
+.about-section { background: #f3f6fb; }
+
+.about-grid {
+    display: grid;
+    grid-template-columns: minmax(0,1.45fr) minmax(270px,.8fr);
+    gap: 19px;
+    align-items: stretch;
+}
+
+.about-copy {
+    padding: 23px 25px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: #fff;
+}
+
+.about-copy p {
+    margin: 0 0 12px;
+    color: #526278;
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+.about-copy p:last-child { margin-bottom: 0; }
+.about-copy strong { color: var(--navy); }
+
+.profile-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 23px;
+    border-radius: 11px;
+    color: #fff;
+    background: linear-gradient(145deg,#20395f,#142947);
+}
+
+.profile-panel::after {
+    content: "";
+    position: absolute;
+    right: -75px;
+    top: -80px;
+    width: 190px;
+    height: 190px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 50%;
+    box-shadow: 0 0 0 18px rgba(255,255,255,.03),
+                0 0 0 38px rgba(255,255,255,.025);
+}
+
+.profile-panel h3 {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 13px;
+    color: #fff;
+    font-size: 18px;
+}
+
+.profile-fact {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    font-size: 9px;
+}
+
+.profile-fact:last-child { border-bottom: 0; }
+.profile-fact span { color: #b0c2da; }
+.profile-fact strong { color: #fff; text-align: right; }
+
+/* =====================================================
+   EXPERIENCE
+   ===================================================== */
+
+.experience-section { background: #fff; }
+
+.timeline {
+    position: relative;
+    display: grid;
+    gap: 11px;
+    max-width: 1040px;
+    margin-left: 8px;
+    padding-left: 27px;
+    border-left: 2px solid #d4e4f3;
+}
+
+.timeline-entry {
+    position: relative;
+    padding: 17px 20px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 3px 13px rgba(18,40,76,.035);
+}
+
+.timeline-entry::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: -36px;
+    width: 11px;
+    height: 11px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 0 2px #b8daeb;
+}
+
+.timeline-entry:first-child::before { background: var(--violet); }
+.timeline-entry:nth-child(3)::before { background: var(--orange); }
+
+.timeline-date {
+    display: inline-block;
+    margin-bottom: 5px;
+    color: var(--blue-dark);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .9px;
+    text-transform: uppercase;
+}
+
+.timeline-entry h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.timeline-company {
+    margin: 3px 0 7px;
+    color: var(--blue-dark);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.timeline-entry p,
+.timeline-entry li {
+    color: #596a80;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.timeline-entry p { margin: 0; }
+
+.timeline-entry ul {
+    margin: 7px 0 0;
+    padding-left: 18px;
+}
+
+.timeline-entry li { padding: 1px 0; }
+
+/* =====================================================
+   TECHNICAL EXPERTISE
+   ===================================================== */
+
+.expertise-section { background: #edf2f9; }
+
+.expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 13px;
+}
+
+.expertise-card {
+    position: relative;
+    overflow: hidden;
+    padding: 18px;
+    border: 1px solid #e3e9f1;
+    border-radius: 10px;
+    background: #fff;
+    transition: .2s ease;
+}
+
+.expertise-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--accent,var(--blue));
+}
+
+.expertise-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(20,38,71,.09);
+}
+
+.expertise-icon {
+    width: 41px;
+    height: 41px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    border-radius: 9px;
+    color: var(--accent,var(--blue));
+    background: var(--tint,#edf3ff);
+}
+
+.expertise-card h3 {
+    margin: 0 0 10px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.skill-tag {
+    padding: 5px 7px;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    background: #f7f9fc;
+    color: #465970;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* =====================================================
+   PROJECT PORTFOLIO
+   ===================================================== */
+
+.portfolio-section { background: #fff; }
+
+.portfolio-group { margin-bottom: 32px; }
+.portfolio-group:last-child { margin-bottom: 0; }
+
+.group-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 13px;
+}
+
+.group-icon {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #eaf2ff;
+    color: var(--blue);
+}
+
+.group-heading h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.group-heading p {
+    margin: 1px 0 0;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 13px;
+}
+
+.project-card {
+    --accent: var(--blue);
+    --tint: #eaf1ff;
+    --art-end: #142947;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e3e9f1;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(20,38,71,.045);
+    transition: .2s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 27px rgba(20,38,71,.1);
+}
+
+.project-art {
+    position: relative;
+    height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(135deg,var(--accent),var(--art-end));
+}
+
+.project-art::before,
+.project-art::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+}
+
+.project-art::before {
+    width: 150px;
+    height: 150px;
+    top: -95px;
+    right: -20px;
+}
+
+.project-art::after {
+    width: 105px;
+    height: 105px;
+    bottom: -68px;
+    left: -40px;
+    box-shadow: 0 0 0 14px rgba(255,255,255,.05);
+}
+
+.project-art .icon {
+    position: relative;
+    z-index: 1;
+    width: 45px;
+    height: 45px;
+    stroke-width: 1.45;
+}
+
+.art-number {
+    position: absolute;
+    right: 11px;
+    bottom: 8px;
+    color: rgba(255,255,255,.55);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.project-body { padding: 14px 15px 15px; }
+
+.project-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    margin-bottom: 8px;
+}
+
+.project-category {
+    color: var(--accent);
+    font-size: 7.5px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.project-status {
+    padding: 4px 6px;
+    border-radius: 4px;
+    background: var(--tint);
+    color: #43536a;
+    font-size: 7px;
+    font-weight: 800;
+    text-align: right;
+    text-transform: uppercase;
+}
+
+.project-body h4 {
+    margin: 0 0 6px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.project-body p {
+    margin: 0 0 9px;
+    color: #68778a;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.project-focus {
+    padding-top: 8px;
+    border-top: 1px solid #e9edf3;
+    color: #68778a;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.project-focus strong { color: var(--ink); }
+
+.project-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 15px;
+    padding: 12px;
+    border: 1px solid #dce8f3;
+    border-left: 4px solid var(--cyan);
+    border-radius: 5px;
+    background: #f2f8fc;
+    color: #586c80;
+    font-size: 9px;
+}
+
+.project-disclaimer .icon { color: var(--blue-dark); }
+
+/* =====================================================
+   MSME MENTORSHIP
+   ===================================================== */
+
+.mentorship-section { background: #edf2f9; }
+
+.mentor-panel {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 22px;
+    padding: 25px;
+    border-radius: 12px;
+    color: #fff;
+    background:
+        radial-gradient(circle at 100% 0%,rgba(140,101,247,.32),transparent 35%),
+        linear-gradient(120deg,#142947,#203d69);
+}
+
+.mentor-intro h3 {
+    margin: 0 0 9px;
+    color: #fff;
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+.mentor-intro p {
+    margin: 0;
+    color: #c4d2e6;
+    font-size: 11px;
+    line-height: 1.75;
+}
+
+.mentor-note {
+    margin-top: 12px;
+    color: #91a8c5;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.mentor-areas {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+    align-content: center;
+}
+
+.mentor-area {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 6px;
+    background: rgba(255,255,255,.07);
+    color: #eff5ff;
+    font-size: 9px;
+    font-weight: 750;
+}
+
+.mentor-area-number {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    background: rgba(93,215,228,.17);
+    color: #7de4e9;
+    font-size: 8px;
+    font-weight: 800;
+}
+
+/* =====================================================
+   ENTREPRENEURSHIP
+   ===================================================== */
+
+.entrepreneur-section { background: #fff; }
+
+.entrepreneur-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 22px;
+}
+
+.entrepreneur-copy p {
+    margin: 0 0 11px;
+    color: #596b80;
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+.entrepreneur-copy strong { color: var(--navy); }
+
+.company-card {
+    position: relative;
+    overflow: hidden;
+    padding: 23px;
+    border: 1px solid #253d62;
+    border-radius: 11px;
+    background: linear-gradient(145deg,#142947,#203d66);
+    color: #fff;
+}
+
+.company-card::after {
+    content: "PRH";
+    position: absolute;
+    top: -28px;
+    right: 3px;
+    color: rgba(255,255,255,.05);
+    font-family: var(--heading);
+    font-size: 100px;
+    font-weight: 800;
+}
+
+.company-card > * { position: relative; z-index: 1; }
+
+.company-card h3 {
+    margin: 0 0 8px;
+    color: #fff;
+    font-size: 21px;
+}
+
+.company-card p {
+    margin: 0 0 13px;
+    color: #c4d3e7;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.company-card .skill-tag {
+    border-color: rgba(255,255,255,.14);
+    background: rgba(255,255,255,.08);
+    color: #e6effb;
+}
+
+.company-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 14px;
+    color: #73dfe8;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* =====================================================
+   EDUCATION
+   ===================================================== */
+
+.education-section { background: #f3f6fb; }
+
+.academic-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+}
+
+.academic-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fff;
+}
+
+.academic-icon {
+    width: 41px;
+    height: 41px;
+    flex: 0 0 41px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #eaf1ff;
+    color: var(--blue);
+}
+
+.academic-card:nth-child(2) .academic-icon {
+    background: #e5f8f5;
+    color: #159a96;
+}
+
+.academic-card h3 {
+    margin: 0 0 5px;
+    color: var(--ink);
+    font-size: 13px;
+}
+
+.academic-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+.academic-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 7px;
+    color: var(--blue-dark);
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.recognition-list {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.recognition-card {
+    display: flex;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+}
+
+.recognition-mark {
+    width: 33px;
+    height: 33px;
+    flex: 0 0 33px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: #fff2e6;
+    color: #da8b39;
+}
+
+.recognition-card:nth-child(2) .recognition-mark {
+    background: #eeeaff;
+    color: #8058de;
+}
+
+.recognition-card h4 {
+    margin: 0 0 4px;
+    color: var(--ink);
+    font-size: 11px;
+}
+
+.recognition-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.languages-section { margin-top: 20px; }
+
+.languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+}
+
+.language-tag {
+    padding: 6px 10px;
+    border: 1px solid #dde5ef;
+    border-radius: 5px;
+    background: #fff;
+    color: #465870;
+    font-size: 9px;
+    font-weight: 750;
+}
+
+/* =====================================================
+   CONTACT
+   ===================================================== */
+
+.contact-section {
+    color: #fff;
+    background:
+        radial-gradient(circle at 90% 10%,rgba(140,101,247,.23),transparent 30%),
+        linear-gradient(125deg,#0b1224,#142947);
+}
+
+.contact-section .section-kicker { color: #6bd8e2; }
+.contact-section .section-kicker::before { background: var(--orange); }
+.contact-section .section-heading h2 { color: #fff; }
+.contact-section .section-heading p { color: #b5c5db; }
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 13px;
+}
+
+.contact-card,
+.cv-card {
+    padding: 22px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 10px;
+    background: rgba(255,255,255,.07);
+}
+
+.contact-card h3,
+.cv-card h3 {
+    margin: 0 0 7px;
+    color: #fff;
+    font-size: 18px;
+}
+
+.contact-card > p,
+.cv-card p {
+    margin: 0 0 15px;
+    color: #b7c7dc;
+    font-size: 10px;
+    line-height: 1.65;
+}
+
+.contact-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 11px;
+}
+
+.contact-line:last-child { margin-bottom: 0; }
+
+.contact-icon {
+    width: 35px;
+    height: 35px;
+    flex: 0 0 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: rgba(32,201,213,.14);
+    color: #6de0e7;
+}
+
+.contact-line strong {
+    display: block;
+    color: #96aecb;
+    font-size: 8px;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+.contact-line span,
+.contact-line a {
+    display: block;
+    color: #f0f5fc;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+.cv-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.cv-symbol {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    border-radius: 9px;
+    background: linear-gradient(135deg,#3978ff,#8c65f7);
+    color: #fff;
+}
+
+.cv-card .button-primary { align-self: flex-start; }
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.site-footer {
+    padding: 20px 0;
+    background: #080f1e;
+    color: #fff;
+    text-align: center;
+}
+
+.site-footer strong {
+    font-family: var(--heading);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .7px;
+}
+
+.site-footer p {
+    margin: 3px 0 0;
+    color: #91a3bb;
+    font-size: 8px;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media(max-width:1050px) {
+    .header-inner {
+        min-height: auto;
+        flex-wrap: wrap;
+        padding: 10px 0;
+    }
+
+    .main-nav {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .hero-content { gap: 25px; }
+    .portrait-frame { width: 230px; height: 285px; }
+}
+
+@media(max-width:760px) {
+    .container { width: calc(100% - 30px); }
+    section { padding: 42px 0; }
+
+    .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .brand {
+        min-width: 0;
+    }
+
+    .brand-logo {
+        width: 66px;
+        height: 66px;
+        flex-basis: 66px;
+    }
+
+    .brand-name { font-size: 23px; }
+
+    .main-nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .main-nav a { flex-shrink: 0; }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        text-align: center;
+    }
+
+    .hero-visual {
+        order: 1;
+        justify-self: center;
+        max-width: 280px;
+    }
+
+    .hero-copy { order: 2; }
+
+    .portrait-frame {
+        width: 205px;
+        height: 250px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+        letter-spacing: -1.8px;
+    }
+
+    .hero-tags,
+    .hero-actions,
+    .hero-contact { justify-content: center; }
+
+    .about-grid,
+    .mentor-panel,
+    .entrepreneur-grid,
+    .contact-grid { grid-template-columns: 1fr; }
+
+    .expertise-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+
+    .academic-grid,
+    .recognition-list { grid-template-columns: 1fr; }
+
+    .mentor-panel { padding: 22px; }
+}
+
+@media(max-width:520px) {
+    .affiliation-grid,
+    .expertise-grid,
+    .project-grid,
+    .mentor-areas { grid-template-columns: 1fr; }
+
+    .hero h1 { font-size: 39px; }
+    .hero-role { font-size: 14px; }
+
+    .section-heading h2 { font-size: 27px; }
+    .project-art { height: 100px; }
+}
+
+/* =====================================================
+   PRINT — READABLE A4 PDF
+   ===================================================== */
+
+@page {
+    size: A4 portrait;
+    margin: 9mm 10mm;
+}
+
+@media print {
+
+    html,body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        background: #fff !important;
+        color: #26364c !important;
+        font-family: Arial,Helvetica,sans-serif !important;
+        font-size: 10pt !important;
+        line-height: 1.4 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .site-header,
+    .hero-actions,
+    .cv-card .button-primary {
+        display: none !important;
+    }
+
+    .container {
+        width: 100% !important;
+        max-width: none !important;
+    }
+
+    section {
+        padding: 4mm 0 !important;
+        margin: 0 !important;
+        break-before: auto !important;
+        break-after: auto !important;
+        break-inside: auto !important;
+        page-break-before: auto !important;
+        page-break-after: auto !important;
+        page-break-inside: auto !important;
+    }
+
+    .hero {
+        padding: 5mm !important;
+        background: #0b1730 !important;
+        break-inside: avoid;
+    }
+
+    .hero-content {
+        grid-template-columns: 1.2fr .8fr !important;
+        gap: 4mm !important;
+    }
+
+    .hero h1 {
+        font-size: 25pt !important;
+        letter-spacing: -1px !important;
+    }
+
+    .hero h1 span { font-size: .68em; }
+
+    .hero-role { font-size: 11pt; }
+    .hero-company { font-size: 9pt; }
+
+    .hero-summary {
+        font-size: 9pt !important;
+        line-height: 1.45 !important;
+        margin: 2mm 0;
+    }
+
+    .hero-label {
+        margin-bottom: 2mm;
+        padding: 1mm 2mm;
+        font-size: 6.5pt;
+    }
+
+    .hero-tags {
+        gap: 1mm;
+        margin: 2mm 0;
+    }
+
+    .hero-tag {
+        padding: .8mm 1.5mm;
+        font-size: 7pt;
+    }
+
+    .hero-contact {
+        margin-top: 2mm;
+        padding-top: 2mm;
+        gap: 1mm 3mm;
+    }
+
+    .hero-contact a,
+    .hero-contact span { font-size: 7.5pt; }
+
+    .hero-visual { max-width: none; }
+
+    .portrait-frame {
+        width: 31mm;
+        height: 38mm;
+        padding: 1mm;
+        border-radius: 2mm;
+        transform: none;
+    }
+
+    .portrait-frame img { border-radius: 1mm; }
+
+    .floating-chip,
+    .portrait-caption,
+    .portrait-glow,
+    .hero::before,
+    .hero::after,
+    .hero-grid-pattern { display: none !important; }
+
+    .affiliations { padding: 3mm 0 !important; }
+
+    .affiliations-title {
+        margin-bottom: 2mm;
+        font-size: 7pt;
+    }
+
+    .affiliation-grid {
+        grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+        gap: 2mm;
+    }
+
+    .affiliation-card {
+        min-height: 22mm;
+        padding: 1.5mm;
+        break-inside: avoid;
+    }
+
+    .affiliation-card h3 { font-size: 7.5pt; }
+
+    .affiliation-card span,
+    .affiliation-card > small { font-size: 6.5pt; }
+
+    .section-heading {
+        margin-bottom: 3mm !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+    }
+
+    .section-kicker { font-size: 7pt; }
+
+    .section-heading h2 {
+        font-size: 19pt !important;
+        margin-bottom: 1mm;
+    }
+
+    .section-heading p { font-size: 9pt !important; }
+
+    .about-grid {
+        grid-template-columns: 1.4fr .8fr !important;
+        gap: 3mm;
+    }
+
+    .about-copy,
+    .profile-panel { padding: 3mm; }
+
+    .about-copy p {
+        margin-bottom: 1.5mm;
+        font-size: 9pt !important;
+        line-height: 1.45;
+    }
+
+    .profile-panel h3 { font-size: 12pt; }
+
+    .profile-fact {
+        padding: 1mm 0;
+        font-size: 7.5pt;
+    }
+
+    .timeline {
+        padding-left: 6mm;
+        gap: 2mm;
+    }
+
+    .timeline-entry {
+        padding: 2.5mm 3mm;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none;
+    }
+
+    .timeline-entry::before {
+        width: 2.5mm;
+        height: 2.5mm;
+        left: -8mm;
+        top: 3.5mm;
+    }
+
+    .timeline-date { font-size: 7.5pt; }
+    .timeline-entry h3 { font-size: 11.5pt; }
+    .timeline-company { font-size: 8.5pt; }
+
+    .timeline-entry p,
+    .timeline-entry li {
+        font-size: 8.5pt;
+        line-height: 1.4;
+    }
+
+    .expertise-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+        gap: 2mm;
+    }
+
+    .expertise-card {
+        padding: 2.5mm;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .expertise-icon {
+        width: 7mm;
+        height: 7mm;
+        margin-bottom: 1mm;
+    }
+
+    .expertise-icon .icon {
+        width: 4mm;
+        height: 4mm;
+    }
+
+    .expertise-card h3 { font-size: 9pt; }
+
+    .skill-tags { gap: .8mm; }
+
+    .skill-tag {
+        padding: .7mm 1mm;
+        font-size: 7pt;
+    }
+
+    .portfolio-group {
+        margin-bottom: 3mm;
+        break-inside: auto;
+        page-break-inside: auto;
+    }
+
+    .group-heading {
+        margin-bottom: 2mm;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    .group-heading h3 { font-size: 12pt; }
+
+    .project-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+        gap: 2mm;
+    }
+
+    .project-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none;
+    }
+
+    .project-art { height: 20mm; }
+
+    .project-art .icon {
+        width: 9mm;
+        height: 9mm;
+    }
+
+    .project-body { padding: 2mm; }
+
+    .project-body h4 { font-size: 9pt; }
+
+    .project-body p {
+        font-size: 8pt;
+        line-height: 1.4;
+    }
+
+    .project-focus { font-size: 7.5pt; }
+
+    .project-status,
+    .project-category { font-size: 6pt; }
+
+    .project-disclaimer {
+        margin-top: 2mm;
+        padding: 2mm;
+        font-size: 7.5pt;
+    }
+
+    .mentor-panel {
+        grid-template-columns: .85fr 1.15fr !important;
+        padding: 3mm;
+        gap: 3mm;
+        break-inside: avoid;
+    }
+
+    .mentor-panel h3 { font-size: 12pt; }
+    .mentor-intro p { font-size: 8pt; }
+    .mentor-note { font-size: 7pt; }
+    .mentor-area { min-height: 7mm; padding: 1mm; font-size: 7pt; }
+
+    .entrepreneur-grid {
+        grid-template-columns: 1.1fr .9fr !important;
+        gap: 3mm;
+    }
+
+    .entrepreneur-copy p {
+        margin-bottom: 1.5mm;
+        font-size: 9pt;
+        line-height: 1.45;
+    }
+
+    .company-card {
+        padding: 3mm;
+        break-inside: avoid;
+    }
+
+    .company-card h3 { font-size: 12pt; }
+    .company-card p { font-size: 8pt; }
+
+    .academic-grid,
+    .recognition-list {
+        grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+        gap: 2mm;
+    }
+
+    .academic-card,
+    .recognition-card {
+        padding: 2.5mm;
+        break-inside: avoid;
+    }
+
+    .academic-card h3 { font-size: 9.5pt; }
+    .academic-card p,
+    .recognition-card p { font-size: 8pt; }
+
+    .recognition-card h4 { font-size: 9pt; }
+
+    .languages-section { margin-top: 3mm; }
+
+    .language-tag {
+        padding: 1mm 1.5mm;
+        font-size: 8pt;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1.1fr .9fr !important;
+        gap: 2mm;
+    }
+
+    .contact-card,
+    .cv-card {
+        padding: 3mm;
+        break-inside: avoid;
+    }
+
+    .contact-card h3,
+    .cv-card h3 { font-size: 11pt; }
+
+    .contact-card > p,
+    .cv-card p { font-size: 8pt; }
+
+    .contact-line { margin-bottom: 2mm; }
+
+    .contact-icon {
+        width: 7mm;
+        height: 7mm;
+        flex-basis: 7mm;
+    }
+
+    .contact-icon .icon {
+        width: 4.5mm;
+        height: 4.5mm;
+    }
+
+    .contact-line strong,
+    .contact-line span,
+    .contact-line a { font-size: 8pt; }
+
+    .site-footer {
+        padding: 2.5mm 0;
+        break-inside: avoid;
+    }
+
+    .site-footer strong { font-size: 9pt; }
+    .site-footer p { font-size: 7pt; }
+
+    a { text-decoration: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     SVG ICON LIBRARY
+     ===================================================== -->
+
+<svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+<symbol id="i-cpu" viewBox="0 0 24 24">
+<rect x="5" y="5" width="14" height="14" rx="2"/>
+<rect x="9" y="9" width="6" height="6" rx="1"/>
+<path d="M9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4"/>
+</symbol>
+
+<symbol id="i-code" viewBox="0 0 24 24">
+<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>
+</symbol>
+
+<symbol id="i-network" viewBox="0 0 24 24">
+<circle cx="12" cy="5" r="2.5"/>
+<circle cx="5" cy="18" r="2.5"/>
+<circle cx="19" cy="18" r="2.5"/>
+<path d="m10.8 7.2-4.5 8.5m6.9-8.5 4.5 8.5M7.5 18h9"/>
+</symbol>
+
+<symbol id="i-globe" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="9"/>
+<path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+</symbol>
+
+<symbol id="i-pcb" viewBox="0 0 24 24">
+<rect x="3" y="3" width="18" height="18" rx="2"/>
+<path d="M7 7h4v4H7zm6 6h4v4h-4zM11 9h3v3m-7 2h3m6-6h2"/>
+<circle cx="7" cy="17" r=".8"/>
+<circle cx="18" cy="7" r=".8"/>
+</symbol>
+
+<symbol id="i-battery" viewBox="0 0 24 24">
+<rect x="3" y="7" width="17" height="10" rx="2"/>
+<path d="M20 10h2v4h-2M10 9l-2 4h4l-2 3"/>
+</symbol>
+
+<symbol id="i-tools" viewBox="0 0 24 24">
+<path d="m14 7 3-3 4 4-3 3M13 8 5 16l3 3 8-8M4 4l5 5M3 8l5-5"/>
+</symbol>
+
+<symbol id="i-zap" viewBox="0 0 24 24">
+<path d="m13 2-9 12h7l-1 8 10-13h-7z"/>
+</symbol>
+
+<symbol id="i-boxes" viewBox="0 0 24 24">
+<path d="m12 2 9 5-9 5-9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/>
+<path d="M12 12v5"/>
+</symbol>
+
+<symbol id="i-pill" viewBox="0 0 24 24">
+<path d="M8 4a5 5 0 0 1 7 0l5 5a5 5 0 0 1-7 7l-5-5a5 5 0 0 1 0-7z"/>
+<path d="m9 15 6-6"/>
+</symbol>
+
+<symbol id="i-shield" viewBox="0 0 24 24">
+<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+<path d="m9 12 2 2 4-4"/>
+</symbol>
+
+<symbol id="i-navigation" viewBox="0 0 24 24">
+<path d="m12 2 8 20-8-5-8 5z"/>
+<path d="M12 2v15"/>
+</symbol>
+
+<symbol id="i-glasses" viewBox="0 0 24 24">
+<path d="M2 12h3m14 0h3"/>
+<circle cx="7" cy="13" r="5"/>
+<circle cx="17" cy="13" r="5"/>
+</symbol>
+
+<symbol id="i-sun" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="4"/>
+<path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+</symbol>
+
+<symbol id="i-activity" viewBox="0 0 24 24">
+<path d="M2 12h4l3-8 5 16 3-8h5"/>
+</symbol>
+
+<symbol id="i-drone" viewBox="0 0 24 24">
+<rect x="9" y="9" width="6" height="6" rx="1"/>
+<path d="m9 11-5-4m11 4 5-4m-11 6-5 4m11-4 5 4"/>
+<circle cx="3" cy="6" r="2"/>
+<circle cx="21" cy="6" r="2"/>
+<circle cx="3" cy="18" r="2"/>
+<circle cx="21" cy="18" r="2"/>
+</symbol>
+
+<symbol id="i-eye" viewBox="0 0 24 24">
+<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+<circle cx="12" cy="12" r="3"/>
+</symbol>
+
+<symbol id="i-leaf" viewBox="0 0 24 24">
+<path d="M20 4C10 3 4 7 4 14a6 6 0 0 0 6 6c7 0 11-6 10-16z"/>
+<path d="M3 22c3-7 8-11 14-14"/>
+</symbol>
+
+<symbol id="i-circuit" viewBox="0 0 24 24">
+<rect x="8" y="8" width="8" height="8" rx="1"/>
+<path d="M12 2v6m0 8v6M2 12h6m8 0h6M5 5l3 3m8 8 3 3m0-14-3 3m-8 8-3 3"/>
+</symbol>
+
+<symbol id="i-heart" viewBox="0 0 24 24">
+<path d="M20.8 8.5c0 5.5-8.8 11-8.8 11s-8.8-5.5-8.8-11A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8.8 2.5z"/>
+<path d="M3 12h5l2-3 3 7 2-4h6"/>
+</symbol>
+
+<symbol id="i-award" viewBox="0 0 24 24">
+<circle cx="12" cy="8" r="6"/>
+<path d="m8 13-2 9 6-3 6 3-2-9"/>
+<path d="m9.5 8 1.5 1.5L14.5 6"/>
+</symbol>
+
+<symbol id="i-phone" viewBox="0 0 24 24">
+<path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+<path d="M10 18h4"/>
+</symbol>
+
+<symbol id="i-mail" viewBox="0 0 24 24">
+<rect x="2" y="4" width="20" height="16" rx="2"/>
+<path d="m3 6 9 7 9-7"/>
+</symbol>
+
+<symbol id="i-pin" viewBox="0 0 24 24">
+<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/>
+<circle cx="12" cy="10" r="2.5"/>
+</symbol>
+
+<symbol id="i-file" viewBox="0 0 24 24">
+<path d="M6 2h8l5 5v15H6z"/>
+<path d="M14 2v6h5M9 13h7m-7 4h7"/>
+</symbol>
+
+<symbol id="i-book" viewBox="0 0 24 24">
+<path d="M4 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H4z"/>
+<path d="M20 4h-6v17a3 3 0 0 1 3-3h3z"/>
+</symbol>
+
+<symbol id="i-external" viewBox="0 0 24 24">
+<path d="M14 3h7v7m0-7L10 14"/>
+<path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/>
+</symbol>
+
+<symbol id="i-check" viewBox="0 0 24 24">
+<path d="m5 12 4 4L19 6"/>
+</symbol>
+
+</svg>
+
+
+<!-- =====================================================
+     HEADER
+     ===================================================== -->
+
+<header class="site-header">
+    <div class="container header-inner">
+
+        <a href="index.html" class="brand">
+            <span class="brand-logo">
+                <img src="assets/img/logo.png" alt="Protonical Researchers Hub logo">
+            </span>
+
+            <span class="brand-name">
+                PROTONICAL
+                <small>RESEARCHERS HUB</small>
+            </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Portfolio navigation">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#expertise">Expertise</a>
+            <a href="#portfolio">Projects</a>
+            <a href="#mentorship">Mentorship</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+            <a href="index.html#team" class="nav-website">← Website</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- =====================================================
+     HERO
+     ===================================================== -->
+
+<section class="hero" id="top">
+    <div class="hero-grid-pattern"></div>
+
+    <div class="container hero-content">
+
+        <div class="hero-copy">
+
+            <div class="hero-label">Professional Engineering Portfolio</div>
+
+            <h1>
+                Manikantan R
+                <span>Engineering &amp; Innovation</span>
+            </h1>
+
+            <div class="hero-role">Embedded Systems &amp; IoT Engineer</div>
+
+            <div class="hero-company">
+                Founder &amp; CTO — Protonical Researchers Hub
+            </div>
+
+            <p class="hero-summary">
+                Embedded Systems and IoT Engineer with experience in
+                hardware-centric system design, low-power embedded
+                architectures, sensor integration, PCB prototyping and
+                experimental engineering systems. Former Project Assistant
+                at the Department of Electronic Systems Engineering,
+                Indian Institute of Science, Bengaluru. Working across
+                research, engineering, product development and
+                prototype innovation.
+            </p>
+
+            <div class="hero-tags">
+                <span class="hero-tag">MSME Mentor</span>
+                <span class="hero-tag">Former IISc Project Assistant</span>
+                <span class="hero-tag">Embedded R&amp;D</span>
+                <span class="hero-tag">Product Engineering</span>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#portfolio" class="button-primary">
+                    Explore Engineering Projects
+                    <svg class="icon icon-small"><use href="#i-external"/></svg>
+                </a>
+
+                <a href="mailto:manikantan0904@gmail.com?subject=Request%20for%20Professional%20CV"
+                   class="button-outline">
+                    Request Professional CV
+                    <svg class="icon icon-small"><use href="#i-file"/></svg>
+                </a>
+            </div>
+
+            <div class="hero-contact">
+
+                <a href="tel:+918951970904">
+                    <svg class="icon icon-small"><use href="#i-phone"/></svg>
+                    +91 89519 70904
+                </a>
+
+                <a href="mailto:manikantan0904@gmail.com">
+                    <svg class="icon icon-small"><use href="#i-mail"/></svg>
+                    manikantan0904@gmail.com
+                </a>
+
+                <span>
+                    <svg class="icon icon-small"><use href="#i-pin"/></svg>
+                    Bengaluru, India
+                </span>
+
+                <a href="https://labs.dese.iisc.ac.in/zenlab/people/manikantan-r/"
+                   target="_blank" rel="noopener noreferrer">
+                    IISc Profile ↗
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+            <div class="portrait-glow"></div>
+
+            <div class="portrait-frame">
+                <img src="assets/img/team/team-1.jpg" alt="Manikantan R">
+            </div>
+
+            <div class="floating-chip chip-top">
+                <svg class="icon"><use href="#i-cpu"/></svg>
+                Embedded Systems
+            </div>
+
+            <div class="floating-chip chip-bottom">
+                <svg class="icon"><use href="#i-circuit"/></svg>
+                Hardware R&amp;D
+            </div>
+
+            <div class="portrait-caption">
+                RESEARCH · ENGINEERING · INNOVATION
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =====================================================
+     AFFILIATIONS
+     ===================================================== -->
+
+<section class="affiliations" id="affiliations">
+    <div class="container">
+
+        <div class="affiliations-title">
+            Professional Experience &amp; Academic Affiliations
+        </div>
+
+        <div class="affiliation-grid">
+
+            <a class="affiliation-card"
+               href="https://www.iisc.ac.in/"
+               target="_blank" rel="noopener noreferrer">
+                <div class="affiliation-mark">IISc</div>
+                <h3>Indian Institute of Science</h3>
+                <span>Project Assistant · DESE</span>
+                <small>July 2024 – June 2025</small>
+            </a>
+
+            <a class="affiliation-card"
+               href="https://nptel.ac.in/"
+               target="_blank" rel="noopener noreferrer">
+                <div class="affiliation-mark nptel">NPTEL</div>
+                <h3>National Programme on Technology Enhanced Learning</h3>
+                <span>Teaching Assistant</span>
+                <small>July – October 2024</small>
+            </a>
+
+            <a class="affiliation-card"
+               href="https://www.scieniottechnologies.com/"
+               target="_blank" rel="noopener noreferrer">
+                <div class="affiliation-mark scieniot">
+                    SCIEN IOT
+                    <small>TECHNOLOGIES</small>
+                </div>
+                <h3>Scieniot Technologies</h3>
+                <span>IoT Engineer</span>
+                <small>January 2017 – April 2024</small>
+            </a>
+
+            <a class="affiliation-card" href="index.html">
+                <div class="affiliation-mark protonical">
+                    PROTONICAL
+                    <small>RESEARCHERS HUB</small>
+                </div>
+                <h3>Protonical Researchers Hub</h3>
+                <span>Founder &amp; CTO</span>
+                <small>Present</small>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+
+<main>
+
+<!-- =====================================================
+     ABOUT
+     ===================================================== -->
+
+<section class="about-section" id="about">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-kicker">01 — Professional Background</div>
+            <h2>Engineering with a Research Mindset.</h2>
+            <p>Embedded engineering, product development, experimental hardware and entrepreneurship.</p>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-copy">
+
+                <p>
+                    I am an <strong>Embedded Systems and IoT Engineer</strong>
+                    specializing in hardware-centric system design,
+                    microcontroller programming, sensor integration,
+                    low-power embedded architectures and electronic
+                    prototyping.
+                </p>
+
+                <p>
+                    My professional work involves embedded platforms,
+                    experimental systems, electronic component integration,
+                    communication interfaces, hardware development and
+                    functional engineering prototypes.
+                </p>
+
+                <p>
+                    From <strong>11 July 2024 to 30 June 2025</strong>,
+                    I worked as a Project Assistant at the Department of
+                    Electronic Systems Engineering, Indian Institute of
+                    Science (IISc), Bengaluru. My work involved building
+                    an embedded IoT device for a Human Safety Application.
+                </p>
+
+                <p>
+                    I am the <strong>Founder and Chief Technology Officer
+                    of Protonical Researchers Hub</strong>, an engineering
+                    R&amp;D initiative focused on embedded engineering,
+                    IoT, product development, hardware prototyping and
+                    manufacturing-related solutions.
+                </p>
+
+                <p>
+                    As an <strong>MSME Mentor</strong>, my professional
+                    interests include technology selection, technical
+                    feasibility, prototype development, engineering
+                    problem-solving, innovation and commercialization
+                    guidance.
+                </p>
+
+                <p>
+                    My approach combines experimental engineering,
+                    practical hardware development and structured
+                    technical problem-solving to move ideas towards
+                    functional prototypes.
+                </p>
+
+            </div>
+
+
+            <aside class="profile-panel">
+
+                <h3>Professional Snapshot</h3>
+
+                <div class="profile-fact">
+                    <span>Core Domain</span>
+                    <strong>Embedded &amp; IoT</strong>
+                </div>
+
+                <div class="profile-fact">
+                    <span>Organization</span>
+                    <strong>Protonical Researchers Hub</strong>
+                </div>
+
+                <div class="profile-fact">
+                    <span>Designation</span>
+                    <strong>Founder &amp; CTO</strong>
+                </div>
+
+                <div class="profile-fact">
+                    <span>Mentorship</span>
+                    <strong>MSME Mentor</strong>
+                </div>
+
+                <div class="profile-fact">
+                    <span>Research</span>
+                    <strong>IISc, Bengaluru</strong>
+                </div>
+
+                <div class="profile-fact">
+                    <span>Qualification</span>
+                    <strong>BCA</strong>
+                </div>
+
+                <div class="profile-fact">
+                    <span>Location</span>
+                    <strong>Bengaluru, India</strong>
+                </div>
+
+            </aside>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =====================================================
+     EXPERIENCE
+     ===================================================== -->
+
+<section class="experience-section" id="experience">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-kicker">02 — Career Journey</div>
+            <h2>Professional Experience</h2>
+            <p>Engineering, research, academic support and entrepreneurial experience.</p>
+        </div>
+
+        <div class="timeline">
+
+            <article class="timeline-entry">
+
+                <span class="timeline-date">Present</span>
+
+                <h3>Founder &amp; Chief Technology Officer</h3>
+
+                <div class="timeline-company">Protonical Researchers Hub</div>
+
+                <p>
+                    Founded and leads an engineering R&amp;D initiative
+                    focused on research support, embedded engineering,
+                    product prototyping and technical solutions.
+                </p>
+
+                <ul>
+                    <li>Leads embedded systems and IoT engineering initiatives.</li>
+                    <li>Coordinates hardware development and product prototyping.</li>
+                    <li>Supports technical feasibility and product development planning.</li>
+                    <li>Engages in MSME mentorship and technology guidance.</li>
+                    <li>Coordinates interdisciplinary engineering initiatives.</li>
+                </ul>
+
+            </article>
+
+
+            <article class="timeline-entry">
+
+                <span class="timeline-date">11 July 2024 – 30 June 2025</span>
+
+                <h3>Project Assistant – Zen Lab, DESE</h3>
+
+                <div class="timeline-company">
+                    Indian Institute of Science (IISc), Bengaluru
+                </div>
+
+                <p>
+                    Worked on building an embedded IoT device for a
+                    Human Safety Application at the Department of
+                    Electronic Systems Engineering.
+                </p>
+
+                <ul>
+                    <li>Designed and prototyped embedded systems for low-power IoT and sensing applications.</li>
+                    <li>Developed hardware-centric experimental systems.</li>
+                    <li>Integrated sensors with ESP32, Arduino and Raspberry Pi platforms.</li>
+                    <li>Built and debugged custom PCB-based prototypes.</li>
+                    <li>Applied low-power design techniques for energy-constrained systems.</li>
+                    <li>Performed circuit validation and signal analysis using lab instrumentation.</li>
+                </ul>
+
+            </article>
+
+
+            <article class="timeline-entry">
+
+                <span class="timeline-date">July 2024 – October 2024</span>
+
+                <h3>Teaching Assistant – NPTEL</h3>
+
+                <div class="timeline-company">
+                    Linear Algebra Through Geometry · IISc Bengaluru
+                </div>
+
+                <p>
+                    Supported academic course coordination, learner
+                    interactions, assignment handling and course
+                    facilitation.
+                </p>
+
+            </article>
+
+
+            <article class="timeline-entry">
+
+                <span class="timeline-date">January 2017 – April 2024</span>
+
+                <h3>IoT Engineer</h3>
+
+                <div class="timeline-company">Scieniot Technologies</div>
+
+                <p>
+                    Professional experience involving IoT and embedded
+                    technology, microcontroller-based systems, electronic
+                    prototyping and engineering solutions.
+                </p>
+
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =====================================================
+     TECHNICAL EXPERTISE
+     ===================================================== -->
+
+<section class="expertise-section" id="expertise">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-kicker">03 — Engineering Capabilities</div>
+            <h2>Technical Expertise</h2>
+            <p>Technical competencies across embedded systems, IoT, electronics and hardware development.</p>
+        </div>
+
+        <div class="expertise-grid">
+
+            <article class="expertise-card" style="--accent:#3978ff;--tint:#eaf1ff">
+                <div class="expertise-icon">
+                    <svg class="icon icon-large"><use href="#i-cpu"/></svg>
+                </div>
+                <h3>Embedded Platforms</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">ESP32</span>
+                    <span class="skill-tag">Arduino</span>
+                    <span class="skill-tag">Raspberry Pi</span>
+                    <span class="skill-tag">Jetson Nano</span>
+                    <span class="skill-tag">nRF52840</span>
+                    <span class="skill-tag">Nicla</span>
+                </div>
+            </article>
+
+            <article class="expertise-card" style="--accent:#8c65f7;--tint:#f1edff">
+                <div class="expertise-icon">
+                    <svg class="icon icon-large"><use href="#i-code"/></svg>
+                </div>
+                <h3>Programming &amp; Firmware</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Embedded C</span>
+                    <span class="skill-tag">C++</span>
+                    <span class="skill-tag">Python (Basic)</span>
+                    <span class="skill-tag">Shell Scripting</span>
+                    <span class="skill-tag">Firmware Prototyping</span>
+                </div>
+            </article>
+
+            <article class="expertise-card" style="--accent:#16a6b2;--tint:#e6f8f8">
+                <div class="expertise-icon">
+                    <svg class="icon icon-large"><use href="#i-network"/></svg>
+                </div>
+                <h3>Communication Interfaces</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">UART</span>
+                    <span class="skill-tag">SPI</span>
+                    <span class="skill-tag">I2C</span>
+                    <span class="skill-tag">BLE</span>
+                    <span class="skill-tag">Wi-Fi</span>
+                </div>
+            </article>
+
+            <article class="expertise-card" style="--accent:#e49a35;--tint:#fff4e5">
+                <div class="expertise-icon">
+                    <svg class="icon icon-large"><use href="#i-globe"/></svg>
+                </div>
+                <h3>IoT &amp; Networking</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">MQTT</span>
+                    <span class="skill-tag">CoAP</span>
+                    <span class="skill-tag">HTTP</span>
+                    <span class="skill-tag">REST</span>
+                    <span class="skill-tag">IPv6 Embedded Stacks</span>
+                    <span class="skill-tag">Sensor Acquisition</span>
+                </div>
+            </article>
+
+            <article class="expertise-card" style="--accent:#ed6f83;--tint:#fff0f3">
+                <div class="expertise-icon">
+                    <svg class="icon icon-large"><use href="#i-pcb"/></svg>
+                </div>
+                <h3>Hardware &amp; PCB Engineering</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">PCB Prototyping</span>
+                    <span class="skill-tag">SMD Soldering</span>
+                    <span class="skill-tag">Reflow Soldering</span>
+                    <span class="skill-tag">PCB Reworking</span>
+                    <span class="skill-tag">Sensor Integration</span>
+                    <span class="skill-tag">Circuit Debugging</span>
+                </div>
+            </article>
+
+            <article class="expertise-card" style="--accent:#239d77;--tint:#e7f8f0">
+                <div class="expertise-icon">
+                    <svg class="icon icon-large"><use href="#i-battery"/></svg>
+                </div>
+                <h3>Low-Power System Design</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Deep Sleep</span>
+                    <span class="skill-tag">RTC Wakeups</span>
+                    <span class="skill-tag">Peripheral Power Gating</span>
+                    <span class="skill-tag">Nordic PPK2</span>
+                    <span class="skill-tag">Power Optimization</span>
+                </div>
+            </article>
+
+            <article class="expertise-card" style="--accent:#4774b8;--tint:#edf3fc">
+                <div class="expertise-icon">
+                    <svg class="icon icon-large"><use href="#i-tools"/></svg>
+                </div>
+                <h3>Testing &amp; Validation</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Oscilloscope</span>
+                    <span class="skill-tag">Logic Analyzer</span>
+                    <span class="skill-tag">Multimeter</span>
+                    <span class="skill-tag">Signal Analysis</span>
+                    <span class="skill-tag">ESD Safety</span>
+                    <span class="skill-tag">Circuit Validation</span>
+                </div>
+            </article>
+
+            <article class="expertise-card" style="--accent:#d58d32;--tint:#fff5e8">
+                <div class="expertise-icon">
+                    <svg class="icon icon-large"><use href="#i-zap"/></svg>
+                </div>
+                <h3>Energy Harvesting</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">RF Energy</span>
+                    <span class="skill-tag">Solar Energy</span>
+                    <span class="skill-tag">Vibration Energy</span>
+                    <span class="skill-tag">Self-Powered Systems</span>
+                </div>
+            </article>
+
+            <article class="expertise-card" style="--accent:#7e62cc;--tint:#f2efff">
+                <div class="expertise-icon">
+                    <svg class="icon icon-large"><use href="#i-boxes"/></svg>
+                </div>
+                <h3>Product Engineering</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Rapid Prototyping</span>
+                    <span class="skill-tag">Hardware Integration</span>
+                    <span class="skill-tag">Wearable Devices</span>
+                    <span class="skill-tag">Experimental Systems</span>
+                    <span class="skill-tag">Open-Source Hardware</span>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =====================================================
+     PROJECT PORTFOLIO
+     ===================================================== -->
+
+<section class="portfolio-section" id="portfolio">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-kicker">04 — Selected Engineering Work</div>
+            <h2>Research &amp; Project Portfolio</h2>
+            <p>
+                Research projects, embedded engineering systems,
+                product-development initiatives and interdisciplinary
+                technology prototypes.
+            </p>
+        </div>
+
+
+        <!-- IISc PROJECTS -->
+
+        <div class="portfolio-group">
+
+            <div class="group-heading">
+                <div class="group-icon">
+                    <svg class="icon icon-large"><use href="#i-book"/></svg>
+                </div>
+                <div>
+                    <h3>Research &amp; Engineering Projects – IISc</h3>
+                    <p>Research activities and embedded technology projects.</p>
+                </div>
+            </div>
+
+            <div class="project-grid">
+
+                <article class="project-card" style="--accent:#4778ed;--tint:#eaf0ff;--art-end:#243c81">
+                    <div class="project-art">
+                        <svg class="icon"><use href="#i-pill"/></svg>
+                        <span class="art-number">IISc / 01</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span class="project-category">Embedded Detection</span>
+                            <span class="project-status">Research Project</span>
+                        </div>
+                        <h4>Tablet Defect Detection System</h4>
+                        <p>
+                            Embedded system for real-time identification
+                            of defective pharmaceutical tablets using ESP32,
+                            focusing on embedded processing and defect
+                            identification.
+                        </p>
+                        <div class="project-focus">
+                            <strong>Focus:</strong> ESP32, embedded systems
+                            and sensor-based detection.
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="project-card" style="--accent:#19a79d;--tint:#e5f8f5;--art-end:#126a77">
+                    <div class="project-art">
+                        <svg class="icon"><use href="#i-shield"/></svg>
+                        <span class="art-number">IISc / 02</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span class="project-category">Safety Engineering</span>
+                            <span class="project-status">Research Project</span>
+                        </div>
+                        <h4>Dishwasher Safety System</h4>
+                        <p>
+                            Sensor-driven safety prototype designed to
+                            detect fault conditions in appliance environments
+                            through embedded sensing and system-level
+                            monitoring.
+                        </p>
+                        <div class="project-focus">
+                            <strong>Focus:</strong> Sensor integration,
+                            embedded control and safety monitoring.
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="project-card" style="--accent:#895fe9;--tint:#f1ebff;--art-end:#46348d">
+                    <div class="project-art">
+                        <svg class="icon"><use href="#i-navigation"/></svg>
+                        <span class="art-number">IISc / 03</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span class="project-category">Assistive Wearables</span>
+                            <span class="project-status">Research Project</span>
+                        </div>
+                        <h4>Haptic Navigation Wearable</h4>
+                        <p>
+                            Assistive embedded device utilizing vibration-based
+                            feedback mechanisms to provide directional
+                            guidance for visually impaired individuals.
+                        </p>
+                        <div class="project-focus">
+                            <strong>Focus:</strong> Wearable electronics
+                            and haptic feedback.
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="project-card" style="--accent:#df8a41;--tint:#fff3e6;--art-end:#a74f36">
+                    <div class="project-art">
+                        <svg class="icon"><use href="#i-glasses"/></svg>
+                        <span class="art-number">IISc / 04</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span class="project-category">Wearable Systems</span>
+                            <span class="project-status">Research Project</span>
+                        </div>
+                        <h4>Smart Streaming Eyewear</h4>
+                        <p>
+                            Low-power embedded platform built around smart
+                            eyewear technology for real-time sensor-data
+                            streaming and lightweight wearable integration.
+                        </p>
+                        <div class="project-focus">
+                            <strong>Focus:</strong> Nicla platform,
+                            wearable integration and low-power streaming.
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="project-card" style="--accent:#269d76;--tint:#e9f8f0;--art-end:#145b59">
+                    <div class="project-art">
+                        <svg class="icon"><use href="#i-sun"/></svg>
+                        <span class="art-number">IISc / 05</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span class="project-category">Low-Power IoT</span>
+                            <span class="project-status">Research Project</span>
+                        </div>
+                        <h4>Energy-Harvesting IoT Prototypes</h4>
+                        <p>
+                            Ultra-low-power microcontroller systems exploring
+                            energy-harvesting approaches using RF, solar and
+                            vibration-based energy sources.
+                        </p>
+                        <div class="project-focus">
+                            <strong>Focus:</strong> Energy-aware embedded
+                            architecture and power optimization.
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+
+        <!-- INDEPENDENT R&D PROJECTS -->
+
+        <div class="portfolio-group">
+
+            <div class="group-heading">
+                <div class="group-icon">
+                    <svg class="icon icon-large"><use href="#i-circuit"/></svg>
+                </div>
+                <div>
+                    <h3>Product Development &amp; Independent R&amp;D</h3>
+                    <p>Independent product engineering and prototype initiatives.</p>
+                </div>
+            </div>
+
+            <div class="project-grid">
+
+                <article class="project-card" style="--accent:#e16b69;--tint:#fff0ef;--art-end:#8e324c">
+                    <div class="project-art">
+                        <svg class="icon"><use href="#i-activity"/></svg>
+                        <span class="art-number">R&amp;D / 01</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span class="project-category">Medical Engineering</span>
+                            <span class="project-status">Research Prototype</span>
+                        </div>
+                        <h4>In-Vent – Portable Ventilation System</h4>
+                        <p>
+                            Low-cost portable ventilator research prototype
+                            involving embedded control, pneumatic components,
+                            pressure sensing, solenoid valve management and
+                            adjustable ventilation parameters.
+                        </p>
+                        <div class="project-focus">
+                            <strong>Focus:</strong> Raspberry Pi,
+                            pressure monitoring, pneumatic control and electronics.
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="project-card" style="--accent:#4778ed;--tint:#eaf0ff;--art-end:#193c80">
+                    <div class="project-art">
+                        <svg class="icon"><use href="#i-drone"/></svg>
+                        <span class="art-number">R&amp;D / 02</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span class="project-category">UAV Engineering</span>
+                            <span class="project-status">Integration in Progress</span>
+                        </div>
+                        <h4>4G Drone &amp; UAV Engineering</h4>
+                        <p>
+                            Hexacopter development involving flight-controller
+                            integration, navigation hardware, onboard computing,
+                            camera processing and cellular connectivity.
+                        </p>
+                        <div class="project-focus">
+                            <strong>Focus:</strong> Cube Orange+, Here3+,
+                            Raspberry Pi 5 and 4G integration.
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="project-card" style="--accent:#8c65f7;--tint:#f1edff;--art-end:#493789">
+                    <div class="project-art">
+                        <svg class="icon"><use href="#i-eye"/></svg>
+                        <span class="art-number">R&amp;D / 03</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span class="project-category">Computer Vision</span>
+                            <span class="project-status">Feature Development</span>
+                        </div>
+                        <h4>Campus Eye – AI Vision System</h4>
+                        <p>
+                            Edge-based campus vision system covering person
+                            recognition, ID-card detection, footwear detection
+                            and spoken announcements.
+                        </p>
+                        <div class="project-focus">
+                            <strong>Focus:</strong> Raspberry Pi,
+                            computer vision, detection models and Piper TTS.
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="project-card" style="--accent:#25a77f;--tint:#e8f8f0;--art-end:#145e53">
+                    <div class="project-art">
+                        <svg class="icon"><use href="#i-leaf"/></svg>
+                        <span class="art-number">R&amp;D / 04</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span class="project-category">Agricultural IoT</span>
+                            <span class="project-status">Development</span>
+                        </div>
+                        <h4>CropOps – Smart Agriculture IoT</h4>
+                        <p>
+                            Distributed agricultural monitoring using
+                            ESP32-based field nodes, LoRa communication
+                            and sensor-network integration.
+                        </p>
+                        <div class="project-focus">
+                            <strong>Focus:</strong> ESP32-S3 Mini,
+                            SX1278 LoRa and agricultural sensor systems.
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="project-card" style="--accent:#e79a3c;--tint:#fff5e8;--art-end:#a95332">
+                    <div class="project-art">
+                        <svg class="icon"><use href="#i-circuit"/></svg>
+                        <span class="art-number">R&amp;D / 05</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span class="project-category">Manufacturing</span>
+                            <span class="project-status">Concept &amp; Development</span>
+                        </div>
+                        <h4>PCB Fabrication Machine</h4>
+                        <p>
+                            Product-development initiative focused on
+                            automated PCB fabrication involving CNC
+                            motion control, milling and drilling-axis
+                            integration.
+                        </p>
+                        <div class="project-focus">
+                            <strong>Focus:</strong> Stepper motors,
+                            CNC control and PCB manufacturing.
+                        </div>
+                    </div>
+                </article>
+
+
+                <article class="project-card" style="--accent:#d86c9b;--tint:#fff0f6;--art-end:#773a75">
+                    <div class="project-art">
+                        <svg class="icon"><use href="#i-heart"/></svg>
+                        <span class="art-number">R&amp;D / 06</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span class="project-category">Wearable Electronics</span>
+                            <span class="project-status">V1 Functional Prototype</span>
+                        </div>
+                        <h4>AI Wellness Stone</h4>
+                        <p>
+                            Interactive electronics prototype combining
+                            physiological sensing, motion measurement,
+                            squeeze sensing, LED feedback and vibration-based
+                            haptics.
+                        </p>
+                        <div class="project-focus">
+                            <strong>Focus:</strong> ESP32-S3, GSR,
+                            ADXL345, FSR and haptic feedback.
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+        <div class="project-disclaimer">
+            <svg class="icon"><use href="#i-check"/></svg>
+            <span>
+                These entries represent research activities, prototypes
+                and development initiatives at different stages. They do
+                not claim clinical approval, commercial deployment or
+                completed product certification.
+            </span>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =====================================================
+     MSME MENTORSHIP
+     ===================================================== -->
+
+<section class="mentorship-section" id="mentorship">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-kicker">05 — Technical Guidance</div>
+            <h2>MSME Mentor &amp; Technical Consulting</h2>
+            <p>
+                Supporting enterprises through engineering feasibility,
+                technology selection and product-development guidance.
+            </p>
+        </div>
+
+        <div class="mentor-panel">
+
+            <div class="mentor-intro">
+                <h3>Engineering Guidance for MSME Innovation</h3>
+
+                <p>
+                    My professional mentoring interests include supporting
+                    micro, small and medium enterprises in selecting
+                    appropriate technologies, evaluating technical
+                    feasibility, developing prototypes and addressing
+                    engineering challenges during product development.
+                </p>
+
+                <div class="mentor-note">
+                    Mentoring areas describe professional expertise
+                    and intended support. Specific engagements depend
+                    on project requirements and the agreed scope.
+                </div>
+            </div>
+
+            <div class="mentor-areas">
+
+                <div class="mentor-area"><span class="mentor-area-number">01</span>Technology Selection</div>
+                <div class="mentor-area"><span class="mentor-area-number">02</span>Technical Feasibility</div>
+                <div class="mentor-area"><span class="mentor-area-number">03</span>Prototype Development</div>
+                <div class="mentor-area"><span class="mentor-area-number">04</span>Technical Problem-Solving</div>
+                <div class="mentor-area"><span class="mentor-area-number">05</span>Product Engineering</div>
+                <div class="mentor-area"><span class="mentor-area-number">06</span>Commercialization Guidance</div>
+                <div class="mentor-area"><span class="mentor-area-number">07</span>Process Automation</div>
+                <div class="mentor-area"><span class="mentor-area-number">08</span>R&amp;D and Innovation Support</div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- =====================================================
+     ENTREPRENEURSHIP
+     ===================================================== -->
+
+<section class="entrepreneur-section" id="entrepreneurship">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-kicker">06 — Entrepreneurial Journey</div>
+            <h2>Building Protonical Researchers Hub</h2>
+            <p>Turning technical knowledge and research experience into an engineering R&amp;D initiative.</p>
+        </div>
+
+        <div class="entrepreneur-grid">
+
+            <div class="entrepreneur-copy">
+                <p>
+                    As Founder and Chief Technology Officer of
+                    <strong>Protonical Researchers Hub</strong>, I focus
+                    on establishing an engineering environment that
+                    connects research, embedded development, product
+                    engineering and practical prototyping.
+                </p>
+
+                <p>
+                    The organization's technical direction includes
+                    embedded systems, IoT, hardware development,
+                    robotics, PCB engineering, AI integration,
+                    product prototyping and manufacturing-oriented
+                    development.
+                </p>
+
+                <p>
+                    The broader objective is to support students,
+                    researchers, startups, MSMEs and organizations
+                    in translating concepts into functional engineering
+                    systems and product-development outcomes.
+                </p>
+            </div>
+
+            <div class="company-card">
+
+                <h3>Protonical Researchers Hub</h3>
+
+                <p>
+                    Engineering R&amp;D, embedded systems, IoT,
+                    hardware prototyping, product development and
+                    technical consulting initiative based in
+                    Bengaluru, India.
+                </p>
+
+                <div class="skill-tags">
+                    <span class="skill-tag">Embedded Engineering</span>
+                    <span class="skill-tag">Product R&amp;D</span>
+                    <span class="skill-tag">Hardware Prototyping</span>
+                    <span class="skill-tag">MSME Support</span>
+                    <span class="skill-tag">Robotics</span>
+                    <span class="skill-tag">IoT</span>
+                </div>
+
+                <a href="index.html" class="company-link">
+                    Visit Protonical Researchers Hub
+                    <svg class="icon icon-small"><use href="#i-external"/></svg>
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =====================================================
+     EDUCATION AND RECOGNITION
+     ===================================================== -->
+
+<section class="education-section" id="education">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-kicker">07 — Academic Background</div>
+            <h2>Education &amp; Recognition</h2>
+            <p>
+                Academic qualification, research-related recognition
+                and professional contributions.
+            </p>
+        </div>
+
+        <div class="academic-grid">
+
+            <article class="academic-card">
+                <div class="academic-icon">
+                    <svg class="icon icon-large"><use href="#i-book"/></svg>
+                </div>
+                <div>
+                    <h3>Bachelor of Computer Applications</h3>
+                    <p>Government Science College, Bengaluru, Karnataka.</p>
+                    <div class="academic-meta">
+                        <span>Graduated: 2022</span>
+                        <span>CGPA: 8.05</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="academic-card">
+                <div class="academic-icon">
+                    <svg class="icon icon-large"><use href="#i-cpu"/></svg>
+                </div>
+                <div>
+                    <h3>Research Experience – IISc</h3>
+                    <p>
+                        Department of Electronic Systems Engineering,
+                        Indian Institute of Science, Bengaluru.
+                        Project Assistant from 11 July 2024 to
+                        30 June 2025.
+                    </p>
+                    <div class="academic-meta">
+                        <span>Zen Lab, DESE</span>
+                        <span>Human Safety IoT Application</span>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+
+        <div class="recognition-list">
+
+            <article class="recognition-card">
+                <div class="recognition-mark">
+                    <svg class="icon"><use href="#i-award"/></svg>
+                </div>
+                <div>
+                    <h4>Teaching Assistant – NPTEL</h4>
+                    <p>
+                        Linear Algebra Through Geometry, IISc Bengaluru.
+                        Recognized for academic support and coordination
+                        during July–October 2024.
+                    </p>
+                </div>
+            </article>
+
+            <article class="recognition-card">
+                <div class="recognition-mark">
+                    <svg class="icon"><use href="#i-book"/></svg>
+                </div>
+                <div>
+                    <h4>Demo Volunteer – Open Day 2025</h4>
+                    <p>
+                        Department of Electronic Systems Engineering,
+                        IISc Bengaluru. Recognized for demonstrating
+                        projects and assisting with public engagement
+                        during Open Day on 01 March 2025.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+
+
+        <div class="languages-section">
+            <div class="section-kicker">Communication</div>
+            <h3 style="color:#0b1224;font-family:var(--heading);font-size:18px;margin:0">
+                Languages
+            </h3>
+            <div class="languages">
+                <span class="language-tag">English</span>
+                <span class="language-tag">Tamil</span>
+                <span class="language-tag">Kannada</span>
+                <span class="language-tag">Hindi</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =====================================================
+     CONTACT
+     ===================================================== -->
+
+<section class="contact-section" id="contact">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-kicker">08 — Professional Connections</div>
+            <h2>Let's Build Something Meaningful.</h2>
+            <p>
+                For engineering R&amp;D, technical consulting,
+                mentoring and professional collaboration enquiries.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+
+                <h3>Professional Contact</h3>
+
+                <p>
+                    Connect for professional discussions, engineering
+                    enquiries and research collaborations.
+                </p>
+
+                <div class="contact-line">
+                    <div class="contact-icon">
+                        <svg class="icon"><use href="#i-award"/></svg>
+                    </div>
+                    <div>
+                        <strong>Name</strong>
+                        <span>Manikantan R</span>
+                    </div>
+                </div>
+
+                <div class="contact-line">
+                    <div class="contact-icon">
+                        <svg class="icon"><use href="#i-phone"/></svg>
+                    </div>
+                    <div>
+                        <strong>Mobile</strong>
+                        <a href="tel:+918951970904">+91 89519 70904</a>
+                    </div>
+                </div>
+
+                <div class="contact-line">
+                    <div class="contact-icon">
+                        <svg class="icon"><use href="#i-mail"/></svg>
+                    </div>
+                    <div>
+                        <strong>Email</strong>
+                        <a href="mailto:manikantan0904@gmail.com">manikantan0904@gmail.com</a>
+                    </div>
+                </div>
+
+                <div class="contact-line">
+                    <div class="contact-icon">
+                        <svg class="icon"><use href="#i-pin"/></svg>
+                    </div>
+                    <div>
+                        <strong>Location</strong>
+                        <span>Bengaluru, Karnataka, India</span>
+                    </div>
+                </div>
+
+                <div class="contact-line">
+                    <div class="contact-icon">
+                        <svg class="icon"><use href="#i-book"/></svg>
+                    </div>
+                    <div>
+                        <strong>IISc Research Profile</strong>
+                        <a href="https://labs.dese.iisc.ac.in/zenlab/people/manikantan-r/"
+                           target="_blank" rel="noopener noreferrer">
+                            View IISc Profile ↗
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <aside class="cv-card">
+
+                <div class="cv-symbol">
+                    <svg class="icon icon-large"><use href="#i-file"/></svg>
+                </div>
+
+                <h3>Request My Professional CV</h3>
+
+                <p>
+                    A detailed professional CV is available upon request
+                    for recruitment, consulting, mentoring, academic
+                    and collaboration-related purposes.
+                </p>
+
+                <a class="button-primary"
+                   href="mailto:manikantan0904@gmail.com?subject=Request%20for%20Professional%20CV&body=Hello%20Manikantan%2C%0A%0AI%20would%20like%20to%20request%20a%20copy%20of%20your%20professional%20CV.%0A%0AThank%20you.">
+                    Request CV by Email
+                    <svg class="icon icon-small"><use href="#i-mail"/></svg>
+                </a>
+
+            </aside>
+
+        </div>
+    </div>
+</section>
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
+
+<footer class="site-footer">
+    <div class="container">
+        <strong>MANIKANTAN R</strong>
+        <p>Embedded Systems &amp; IoT Engineer · Founder &amp; CTO · MSME Mentor</p>
+        <p>
+            &copy; <span id="year"></span>
+            Protonical Researchers Hub. All rights reserved.
+        </p>
+    </div>
+</footer>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const yearElement = document.getElementById("year");
+
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+});
+</script>
+
+</body>
+</html>

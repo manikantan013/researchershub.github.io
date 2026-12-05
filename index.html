@@ -940,8 +940,9 @@
 
     /* TEAM */
     #team {
-      padding: clamp(48px, 5vw, 78px) 0;
-      background: var(--prh-light);
+      padding: 80px 0;
+      background: #f3f8fc;
+      scroll-margin-top: 92px;
     }
 
     #team .row {
@@ -953,33 +954,55 @@
       min-width: 0;
     }
 
+    /* The full card is a single accessible link to the member profile. */
+    #team .team-card-link {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      color: inherit;
+      text-decoration: none;
+      border-radius: 16px;
+      outline: none;
+    }
+
+    #team .team-card-link:focus-visible {
+      outline: 3px solid rgba(71, 178, 228, .45);
+      outline-offset: 4px;
+    }
+
     #team .team-card {
       display: flex;
       flex-direction: column;
       width: 100%;
       height: 100%;
       min-width: 0;
-      padding: clamp(14px, 1.4vw, 20px);
+      padding: 18px;
       overflow: hidden;
-      border: 1px solid var(--prh-border);
+      border: 1px solid #e1eaf2;
       border-radius: 16px;
       background: #fff;
-      box-shadow: 0 7px 24px rgba(20, 51, 78, .06);
-      transition: box-shadow .25s ease;
+      box-shadow: 0 7px 24px rgba(20, 51, 78, 0.06);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
 
-    #team .team-card:hover {
-      box-shadow: 0 16px 35px rgba(20, 51, 78, .12);
+    #team .team-card:hover,
+    #team .team-card-link:hover .team-card {
+      transform: translateY(-3px);
+      border-color: #c5e4f4;
+      box-shadow: 0 14px 32px rgba(20, 51, 78, 0.11);
     }
 
+    /* Preserve each original photograph's proportions; do not crop portraits. */
     #team .team-card .pic {
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
-      height: clamp(200px, 19vw, 280px);
-      flex: 0 0 clamp(200px, 19vw, 280px);
-      margin-bottom: 18px;
+      height: 220px;
+      flex: 0 0 220px;
+      margin: 0 auto 18px;
+      padding: 0;
       overflow: hidden;
       border-radius: 14px;
       background: #fff;
@@ -992,13 +1015,14 @@
       max-width: 100%;
       max-height: 100%;
       object-fit: contain !important;
-      object-position: center;
+      object-position: center center;
       border-radius: 14px;
       background: #fff;
       transition: none !important;
     }
 
-    #team .team-card:hover .pic img {
+    #team .team-card:hover .pic img,
+    #team .team-card-link:hover .pic img {
       transform: none !important;
     }
 
@@ -1011,8 +1035,8 @@
 
     #team .team-card h3 {
       margin: 0 0 8px;
-      color: var(--prh-navy);
-      font-size: clamp(16px, 1.35vw, 20px);
+      color: #08263d;
+      font-size: 19px;
       font-weight: 800;
       line-height: 1.4;
       overflow-wrap: anywhere;
@@ -1021,8 +1045,8 @@
     #team .team-card .role {
       display: block;
       margin-bottom: 12px;
-      color: var(--prh-blue);
-      font-size: clamp(12px, .95vw, 14px);
+      color: #0787d8;
+      font-size: 13px;
       font-weight: 800;
       line-height: 1.6;
       overflow-wrap: anywhere;
@@ -1030,10 +1054,52 @@
 
     #team .team-card p {
       margin: 0;
-      color: var(--prh-muted);
+      color: #607184;
       font-size: 14px;
       line-height: 1.8;
       overflow-wrap: anywhere;
+    }
+
+    #team .team-credentials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: -2px 0 12px;
+    }
+
+    #team .team-credential {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border: 1px solid #dcecf7;
+      border-radius: 20px;
+      background: #f2f8fd;
+      color: #235b82;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    #team .team-view-profile {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 16px;
+      color: #0787d8;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    #team .team-view-profile i {
+      font-size: 15px;
+      transition: transform .2s ease;
+    }
+
+    #team .team-card-link:hover .team-view-profile i {
+      transform: translateX(4px);
     }
 
     /* INTERNSHIP FORM */
@@ -1523,11 +1589,6 @@
     }
 
     @media (max-width: 991px) {
-      #team .team-card .pic {
-        height: 300px;
-        flex-basis: 300px;
-      }
-
       #services .icon-box {
         min-height: 0;
       }
@@ -1614,11 +1675,6 @@
         height: clamp(190px, 58vw, 300px);
       }
 
-      #team .team-card .pic {
-        height: clamp(220px, 70vw, 320px);
-        flex-basis: clamp(220px, 70vw, 320px);
-      }
-
       .internship-form-card,
       .contact-info-card,
       .contact-form-card {
@@ -1682,9 +1738,31 @@
         font-size: 14px;
       }
 
+    }
+
+    @media (max-width: 991px) {
       #team .team-card .pic {
-        height: 260px;
-        flex-basis: 260px;
+        height: 210px;
+        flex-basis: 210px;
+      }
+    }
+
+    @media (max-width: 575px) {
+      #team {
+        padding: 55px 0;
+      }
+
+      #team .team-card {
+        padding: 16px;
+      }
+
+      #team .team-card .pic {
+        height: 210px;
+        flex-basis: 210px;
+      }
+
+      #team .team-card h3 {
+        font-size: 20px;
       }
     }
 
@@ -2412,70 +2490,95 @@
 
         <div class="row gy-4">
 
+          <!-- Founder & Chief Technology Officer -->
           <div class="col-xl-4 col-md-6 team-column">
-            <article class="team-card">
-              <div class="pic">
-                <img src="assets/img/team/team-1.jpg" alt="Manikantan R, Founder and Chief Technology Officer" loading="lazy" decoding="async">
-              </div>
-              <div class="team-info">
-                <h3>Manikantan R Ex-IISc</h3>
-                <span class="role">Founder &amp; Chief Technology Officer</span>
-                <p>Leads engineering and product development across embedded systems, IoT, PCB design, rapid prototyping and applied R&amp;D.</p>
-              </div>
-            </article>
+            <a class="team-card-link" href="team-profile.html?member=manikantan" aria-label="View the professional profile of Manikantan R">
+              <article class="team-card">
+                <div class="pic">
+                  <img src="assets/img/team/team-1.jpg" alt="Manikantan R, Founder and Chief Technology Officer" loading="lazy" decoding="async">
+                </div>
+                <div class="team-info">
+                  <h3>Manikantan R</h3>
+                  <span class="role">Founder &amp; Chief Technology Officer</span>
+                  <div class="team-credentials" aria-label="Professional credentials">
+                    <span class="team-credential"><i class="bi bi-award-fill" aria-hidden="true"></i> MSME Mentor</span>
+                    <span class="team-credential"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i> Former IISc Research Assistant</span>
+                  </div>
+                  <p>Former IISc Research Assistant. Leads embedded systems, IoT, robotics, PCB design and applied R&amp;D. As an MSME Mentor, guides startups in feasibility, prototyping and product engineering.</p>
+                  <span class="team-view-profile">View professional profile <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </article>
+            </a>
           </div>
 
+          <!-- Co-Founder & Managing Director -->
           <div class="col-xl-4 col-md-6 team-column">
-            <article class="team-card">
-              <div class="pic">
-                <img src="assets/img/team/team-2.jpg" alt="Dr. Amithkumar Gajakosh" loading="lazy" decoding="async">
-              </div>
-              <div class="team-info">
-                <h3>Dr. Amithkumar Gajakosh</h3>
-                <span class="role">Co-Founder &amp; Managing Director</span>
-                <p>Supports product development strategy, business development, commercialization planning and organizational growth.</p>
-              </div>
-            </article>
+            <a class="team-card-link" href="team-profile.html?member=amithkumar" aria-label="View the professional profile of Dr. Amithkumar Gajakosh">
+              <article class="team-card">
+                <div class="pic">
+                  <img src="assets/img/team/team-2.jpg" alt="Dr. Amithkumar Gajakosh" loading="lazy" decoding="async">
+                </div>
+                <div class="team-info">
+                  <h3>Dr. Amithkumar Gajakosh</h3>
+                  <span class="role">Co-Founder &amp; Managing Director</span>
+                  <p>Supports product development strategy, business development, commercialization planning and organizational growth.</p>
+                  <span class="team-view-profile">View professional profile <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </article>
+            </a>
           </div>
 
+          <!-- Board Member -->
           <div class="col-xl-4 col-md-6 team-column">
-            <article class="team-card">
-              <div class="pic">
-                <img src="assets/img/team/team-3.jpg" alt="Dr. Sudir P" loading="lazy" decoding="async">
-              </div>
-              <div class="team-info">
-                <h3>Dr. Sudir P</h3>
-                <span class="role">Board Member</span>
-                <p>Contributes to technical review, documentation, validation and research-related assessment.</p>
-              </div>
-            </article>
+            <a class="team-card-link" href="team-profile.html?member=sudir" aria-label="View the professional profile of Dr. Sudir P">
+              <article class="team-card">
+                <div class="pic">
+                  <img src="assets/img/team/team-3.jpg" alt="Dr. Sudir P" loading="lazy" decoding="async">
+                </div>
+                <div class="team-info">
+                  <h3>Dr. Sudir P</h3>
+                  <span class="role">Board Member</span>
+                  <p>Contributes to technical review, documentation, validation and research-related assessment.</p>
+                  <span class="team-view-profile">View professional profile <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </article>
+            </a>
           </div>
 
+          <!-- Accounting Manager & Client Acquisition Partner -->
           <div class="col-xl-4 col-md-6 team-column">
-            <article class="team-card">
-              <div class="pic">
-                <img src="assets/img/team/team-4.jpg" alt="Vinita Gopal" loading="lazy" decoding="async">
-              </div>
-              <div class="team-info">
-                <h3>Vinita Gopal</h3>
-                <span class="role">Accounting Manager &amp; Client Acquisition Partner</span>
-                <p>Supports financial operations, client relationships, business coordination and partnership development.</p>
-              </div>
-            </article>
+            <a class="team-card-link" href="team-profile.html?member=vinita" aria-label="View the professional profile of Vinita Gopal">
+              <article class="team-card">
+                <div class="pic">
+                  <img src="assets/img/team/team-4.jpg" alt="Vinita Gopal" loading="lazy" decoding="async">
+                </div>
+                <div class="team-info">
+                  <h3>Vinita Gopal</h3>
+                  <span class="role">Accounting Manager &amp; Client Acquisition Partner</span>
+                  <p>Supports financial operations, client relationships, business coordination and partnership development.</p>
+                  <span class="team-view-profile">View professional profile <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </article>
+            </a>
           </div>
 
+          <!-- Chief Research Mentor -->
           <div class="col-xl-4 col-md-6 team-column">
-            <article class="team-card">
-              <div class="pic">
-                <img src="assets/img/team/team-5.jpg" alt="Mr. Krishna Kumar M" loading="lazy" decoding="async">
-              </div>
-              <div class="team-info">
-                <h3>Mr. Krishna Kumar M Ex-IISc</h3>
-                <span class="role">Chief Research Mentor</span>
-                <p>Supports research review, technical assessment, performance validation and research and development guidance.</p>
-              </div>
-            </article>
+            <a class="team-card-link" href="team-profile.html?member=krishna" aria-label="View the professional profile of Mr. Krishna Kumar M">
+              <article class="team-card">
+                <div class="pic">
+                  <img src="assets/img/team/team-5.jpg" alt="Mr. Krishna Kumar M" loading="lazy" decoding="async">
+                </div>
+                <div class="team-info">
+                  <h3>Mr. Krishna Kumar M</h3>
+                  <span class="role">Chief Research Mentor</span>
+                  <p>Supports research review, technical assessment, performance validation and research and development guidance.</p>
+                  <span class="team-view-profile">View professional profile <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </article>
+            </a>
           </div>
+
         </div>
       </div>
     </section>
